@@ -135,7 +135,7 @@ was ticked for the track, which is still paused.
 - [x] All gates, and the autofill check on the Moto G34.
 
 ## Firebase › Crashlytics
-- [ ] Close the autofill crash (`02681ff1…`) and the five Remote Config issues (`6133ca0c…`, `a669ae23…`, `2c08db74…`,
+- [x] 2026-12-26: closed the autofill crash (`02681ff1…`) and the five Remote Config issues (`6133ca0c…`, `a669ae23…`, `2c08db74…`,
       `23104860…`, `ece8de72…`). The 5.3.0 ANR (`4d05f9e7…`) stays open.
 - [ ] After the owner's release build: the 6.0.1 (49) mapping file shows as uploaded.
 
