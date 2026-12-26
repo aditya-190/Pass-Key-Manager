@@ -10,18 +10,20 @@ import android.widget.LinearLayout
 /**
  * A username/password form in the test APK, so autofill can be exercised on an emulator that has no browser or
  * other login screen: `adb shell am start -n com.bhardwaj.passkey.test/com.bhardwaj.passkey.e2e.AutofillTargetActivity`.
+ *
+ * Its hints contain nulls, as some real apps' do: that crashed the autofill service until 6.0.1.
  */
 class AutofillTargetActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val user = EditText(this).apply {
             hint = "Username"
-            setAutofillHints(View.AUTOFILL_HINT_USERNAME)
+            setAutofillHints(null, View.AUTOFILL_HINT_USERNAME)
         }
         val password = EditText(this).apply {
             hint = "Password"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            setAutofillHints(View.AUTOFILL_HINT_PASSWORD)
+            setAutofillHints(null, View.AUTOFILL_HINT_PASSWORD)
         }
         setContentView(
             LinearLayout(this).apply {

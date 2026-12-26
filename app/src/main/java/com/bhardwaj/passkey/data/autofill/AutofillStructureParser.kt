@@ -99,6 +99,9 @@ object AutofillStructureParser {
     private enum class FieldKind { USERNAME, PASSWORD, UNKNOWN }
 
     /**
+     * The tree comes from another app, so nothing in it can be trusted to be non-null, whatever the platform types
+     * say: a null hint used to crash the service (6.0.1).
+     *
      * Declared hints first, then the keyboard type, then the view's own id. The order matters:
      * an app that declares its hints correctly should never be second-guessed by a substring.
      */
@@ -106,6 +109,7 @@ object AutofillStructureParser {
         byHints(node) ?: byInputType(node) ?: byName(node) ?: FieldKind.UNKNOWN
 
     private fun byHints(node: AssistStructure.ViewNode): FieldKind? = node.autofillHints.orEmpty()
+        .filterNotNull()
         .firstNotNullOfOrNull { hint ->
             when (hint) {
                 View.AUTOFILL_HINT_PASSWORD -> FieldKind.PASSWORD
@@ -132,7 +136,7 @@ object AutofillStructureParser {
     private fun byName(node: AssistStructure.ViewNode): FieldKind? = listOfNotNull(
         node.idEntry,
         node.hint,
-        node.htmlInfo?.attributes?.firstOrNull { it.first == "name" }?.second
+        node.htmlInfo?.attributes?.firstOrNull { it?.first == "name" }?.second
     ).joinToString(" ").lowercase().takeIf { it.isNotBlank() }?.let(::byKeyword)
 
     /** Password is checked first: "user_password" is a password field, not a username one. */

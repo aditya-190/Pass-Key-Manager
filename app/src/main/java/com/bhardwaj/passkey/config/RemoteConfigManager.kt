@@ -105,7 +105,7 @@ class RemoteConfigManager(
             } catch (
                 @Suppress("TooGenericExceptionCaught") e: Exception
             ) {
-                crashReporter.recordException(e)
+                if (RemoteConfigFailure.isFault(e)) crashReporter.recordException(e)
                 false
             }
         val durationMs = clock.nowMs() - start
