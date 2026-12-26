@@ -126,3 +126,24 @@ was ticked for the track, which is still paused.
       description (Play flags price/promotion words there). Tags unchanged (no better tag exists).
 - [ ] Data safety: unchanged (no new data collected; review and share events are app interactions, already declared).
 
+---
+
+# 6.0.1 (versionCode 49)
+
+## Before the owner builds
+- [x] Version 6.0.1 (49); release notes in 17 languages in `docs/RELEASE_6.0.1.md`.
+- [x] All gates, and the autofill check on the Moto G34.
+
+## Firebase › Crashlytics
+- [ ] Close the autofill crash (`02681ff1…`) and the five Remote Config issues (`6133ca0c…`, `a669ae23…`, `2c08db74…`,
+      `23104860…`, `ece8de72…`). The 5.3.0 ANR (`4d05f9e7…`) stays open.
+- [ ] After the owner's release build: the 6.0.1 (49) mapping file shows as uploaded.
+
+## Play Console
+- [ ] Owner: signed `.aab` for 49 built and uploaded to Production.
+- [ ] What's new in 17 languages; rollout percentage confirmed by the owner; sent for review.
+- [ ] Data safety: unchanged (no new data collected).
+
+## After 49 is live
+- [ ] Remote Config: `latest_version_code` to 49.
+- [ ] Crashlytics: no `AutofillStructureParser` crash on 49.

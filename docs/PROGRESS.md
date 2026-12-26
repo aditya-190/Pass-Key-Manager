@@ -229,3 +229,15 @@ Owner direction (2026-11-23): no UI change; additive, update-safe features; goal
 - Moto G34 (Android 15): PassKey listed by `pm query-services` as an enabled credential provider behind
   BIND_CREDENTIAL_PROVIDER_SERVICE; instrumented 35/35. Attack pass: browser-for-website and no-username cases fixed.
 
+## Release 6.0.1 (49): autofill crash fix, code-complete (2026-12-26, on `master`)
+- Source: Crashlytics, 28 Sep to 26 Dec 2026. One fatal: `NullPointerException` in `AutofillStructureParser.byHints` (18
+  crashes, 3 users, all 6.0.0). Five non-fatal issues (407 reports) were Remote Config fetches without a connection. One
+  ANR on 5.3.0 without a stack trace: no action.
+- Fix 1: null autofill hints and null web attributes from other apps are skipped (fill, fill after unlock, save).
+- Fix 2: `RemoteConfigFailure` keeps network, throttling and installations-unavailable failures out of Crashlytics.
+- TDD: 11 red → green (`AutofillStructureParserTest` 5 of 6, `RemoteConfigFailureTest` 6 of 10). Simulation
+  `Release601SimulationTest`: 1,500 seeded forms, 0 failures (781 of them crash the 6.0.0 parser).
+- Gates green (380 unit). Moto G34 (Android 15), as a side-by-side copy (`com.bhardwaj.passkey.check`, removed after)
+  because the phone has the Play build: the 6.0.0 parser crashed with the same stack on `AutofillTargetActivity`; the
+  fixed one shows "Unlock to fill". Instrumented: 22 passed, 0 failed, 13 opt-in tests skipped.
+- Not run: `monkey` (no emulator on this Mac, and the phone is personal).

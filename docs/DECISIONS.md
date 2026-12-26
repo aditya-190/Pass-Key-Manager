@@ -86,4 +86,6 @@
 | 2026-11-23 | 6.0.0 went straight to production at 100% (no internal test) | Owner decision; 47 was already live |
 | 2026-11-23 | Remote Config v2 publishes the review pacing now but keeps `latest_version_code` at 47 until 48 is live | Raising it earlier would tell 47 users to update to a version they can't get yet |
 | 2026-11-23 | Native store listings in all 17 app languages; no "No ads" in short descriptions | ASO: local search indexes native listings; Play flags price/promotion words in the short description |
-
+| 2026-12-26 | Autofill parser skips nulls in another app's form, with no catch-all around it | Crashlytics 6.0.0: a null hint crashed the service. A catch-all would keep the service alive but hide the next bug |
+| 2026-12-26 | Failed Remote Config fetches are reported to Crashlytics only when the network does not explain them (`RemoteConfigFailure`) | 406 of 424 reports on 6.0.0 were phones without a connection and buried the one real crash; `remote_config_fetch` still counts every failure |
+| 2026-12-26 | 6.0.1 is committed straight to `master` | Owner decision |
