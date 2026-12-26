@@ -19,7 +19,7 @@ No new keys. Raise `latest_version_code` to 49 only once 49 is live on Play.
 
 ## Play "What's new" (500 characters max each)
 
-**en-US**
+**en-GB** (the default listing language)
 Fixed: autofill could stop working in some apps. PassKey now fills and saves logins there too.
 
 **hi-IN**

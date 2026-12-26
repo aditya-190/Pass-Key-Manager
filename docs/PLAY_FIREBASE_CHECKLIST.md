@@ -140,10 +140,12 @@ was ticked for the track, which is still paused.
 - [ ] After the owner's release build: the 6.0.1 (49) mapping file shows as uploaded.
 
 ## Play Console
-- [ ] Owner: signed `.aab` for 49 built and uploaded to Production.
-- [ ] What's new in 17 languages; rollout percentage confirmed by the owner; sent for review.
+- [x] 2026-12-26, owner: signed `.aab` for 49 (6.0.1) built and uploaded.
+- [x] 2026-12-26: What's new in 17 languages, **Production at 100%** (owner's choice), all targeted countries, sent for
+      review. Managed publishing is off, so it goes live when Google approves it. One advisory warning: no native debug
+      symbols uploaded.
 - [ ] Data safety: unchanged (no new data collected).
 
 ## After 49 is live
-- [ ] Remote Config: `latest_version_code` to 49.
+- [ ] Remote Config: `latest_version_code` to 49 (48 on 2026-12-26, `config_version` 3).
 - [ ] Crashlytics: no `AutofillStructureParser` crash on 49.
